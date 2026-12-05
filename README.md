@@ -19,6 +19,7 @@
 | [40 卖点](SKILLS/modules/40-selling-point/SKILL.md) | 结合竞品五点、评论和关键词，输出事实核验、FAB 卡及证据链。已复核的图证据可另行合并 |
 | [50 文案](SKILLS/modules/50-copy/SKILL.md) | 选点、排序、生成、做语义和格式检查。交付可粘贴文本、Excel 和可选体检分 |
 | [60 图片 brief](SKILLS/modules/60-image-brief/README.md) | 主图 A/B 候选、副图任务、实拍验收和实验计划。需要证据与人工验收，含 Excel 模板 |
+| [70 广告](SKILLS/modules/70-advertising/SKILL.md) | 承接同站点关键词库、本品事实和竞品 ASIN，输出 SP 手动与自动定向方案、否词库和评审表 |
 
 `SKILLS/modules/` 描述输入输出和业务规则，`SKILLS/scripts/` 支撑离线转换和校验。`SKILLS/skills/` 和 `SKILLS/amz-review-analysis/` 保留可复用的上游技能。跨模块以文件和证据定位交接。
 

@@ -10,6 +10,7 @@
 40-selling-point  卖点提炼（产出：卖点库、卖点权重）
 50-copy           文案生成（标题/亮点/五点/ST）
 60-image-brief     主图与副图设计 brief
+70-advertising     SP 广告框架（手动关键词、商品定向、自动定向和否词分流）
 _common           跨模块共用：输出规范、口径声明
 ```
 
@@ -90,3 +91,4 @@ scripts/check_copy.py          文案交付自检（15 项，C0-C12）
 | `40-selling-point` | ✅ v1，可运行（`scripts/build_selling_points.py` + `check_sp.py`，7 项自检全过；图片维度待图包） |
 | `50-copy` | ✅ v2，可运行（`SKILL.md` + 8 份 references + `copy_config.yaml` + `build_copy.py` + `check_copy.py` 15 项自检）；sponge-holder 成稿已出，四字段全绿 |
 | `60-image-brief` | 已有逐图 brief 规则，接收 40 的图片证据与 50 的最终五点 |
+| [`70-advertising`](70-advertising/SKILL.md) | 广告规划与评审，承接 10 的词库、00 的本品事实与同站点竞品 ASIN |
