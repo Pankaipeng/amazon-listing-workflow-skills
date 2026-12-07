@@ -1,5 +1,7 @@
 # 方法 C：竞品 Listing 词频（五点）
 
+> 此页保留 V1 的历史方法和样本。现用 V2 用 `asin.content.list` 的 `bullets` 取五点，转换为既有 `features` 交接字段。接口和口径见 [迁移对照](../../../skills/sellersprite-amazon-research/reference/v1-to-v2-mapping.md)。
+
 > 导图子项：竞品 listing 高频词
 
 标题只有 75 字符，装不下竞品真实的表达方式。**五点里藏着"买家语言"**——那些买家真会搜、但竞品没往标题里塞的词，以及决定转化和退货的说法。

@@ -8,7 +8,7 @@ description: 采集用户指定 ASIN 的亚马逊主图和副图，拆解竞品�
 ## 采集
 
 1. 读取用户指定站点、ASIN 和分组。支持 `00-input` 的 `groups` 契约或明确指定的 ASIN 列表。保留分组和输入顺序，同站同 ASIN 只采一次。用户给的竞品组与自动扩池分别统计，按用户指定范围采集。
-2. 逐个调用卖家精灵 MCP `keepa_info`，请求 `marketplace,asin,dataAsin,brand,title,imageUrl,imageUrls`。`imageUrls` 是有序图集，数量随 ASIN 变化。用 `imageUrl` 的图片 ID 核对首图。若字段缺失，查一次完整响应，记录失败或缺图。若站点或实际数据 ASIN 不匹配，保留异常记录，禁止套用到该商品。
+2. 用卖家精灵 MCP V2 `asin.content.list` 逐个查询 `marketplace`、`asin`。核对返回的 `asin`，将 `images` 中同一来源的非空 `url` 按原序写入现有 `imageUrls` 输入字段，并用首条 URL 填 `imageUrl`。保留 `source`、`capturedTime` 与采集记录。 `keepa` 是历史采集图集，`asin_profile` 只有档案主图，后者只按单张交付。无图或 ASIN 不符时单独记录。
 3. 将结果写入 `keepa-source.json`，结构为 `{"marketplace":"US","captured_at":"YYYY-MM-DD","groups":{"head":["B000000001"]},"results":{"B000000001": {...}}}`。`results` 按请求 ASIN 保存接口的 `data`，失败时写 `null`。运行 `python SKILLS/scripts/collect_competitor_images.py --source <keepa-source.json> --out <分析目录>/image_pack`，需要 Pillow 和 curl。脚本优先尝试亚马逊 CDN 的 600 版，再回退到接口返回链接。以 `manifest.csv` 为索引，保留原位次、采集日期、原链接、实际下载 URL 和状态。每次采集使用独立输出目录。
 4. 报告成功图数、接口返回图数、成功 ASIN 数和请求 ASIN 数。下载失败保留原位次。页面图集存在无法确认的首图时标记 `首图待核`，仅在主图身份可核实时纳入主图结论。若主图 ID 在后续位次出现，该图集后续位次标记为图位待核，待人工核对后再纳入副图。
 

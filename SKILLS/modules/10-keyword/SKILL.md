@@ -11,6 +11,10 @@ description: 关键词调研模块 v3。四路采集（竞品 ASIN 反查 / 竞�
 
 ---
 
+## 当前接口
+
+正式采集使用卖家精灵 MCP V2。下文涉及 V1 的工具名、字段和实测数字用于历史复盘，执行采集请按 [V2 迁移对照](../../skills/sellersprite-amazon-research/reference/v1-to-v2-mapping.md) 选择接口。竞品五点用 `asin.content.list` 的 `bullets`，落盘时可保留项目既有 `features` 字段契约。
+
 ## 输入
 
 从 `00-input/` 取三样：
@@ -81,13 +85,13 @@ description: 关键词调研模块 v3。四路采集（竞品 ASIN 反查 / 竞�
 正式调研先运行分页采集。分组文件复用 00 输入的 `marketplace` 和 `groups`。默认流量词使用接口近期窗口，每页 100 条。固定月对比显式传 `--month YYYYMM`。
 
 ```bash
-python SKILLS/scripts/collect_sellersprite.py --tool traffic_keyword --groups "<分组 JSON>" --out "<词库目录>" --root "<品类词根>"
+python SKILLS/scripts/collect_sellersprite.py --tool traffic_keyword --groups "<分组 JSON>" --out "<词库目录>"
 python SKILLS/scripts/check.py "<词库目录>" --config "<品类配置>" --require-collection
 ```
 
-CLI 从 `SELLERSPRITE_API_KEY` 读已配置的凭据。已有会话 MCP 时可将响应留在项目内，以 `--transcript` 回放，格式为 JSON 数组，每项含 `tool`、`arguments` 和工具 JSON 正文 `response`。流量词参数在 `request` 下，评论参数在外层。单页大小与调用一致。
+在线 CLI 读取 `SELLERSPRITE_API_KEY` 或 `SELLERSPRITE_SECRET_KEY`。`--transcript` 支持回放 V1 历史记录或 V2 请求，均为含 `tool`、`arguments`、`response` 的 JSON 数组。V2 回放使用 `keyword.asin.list` 或 Codex 的 `keyword_asin_list` 和扁平入参，响应填工具负载本身。
 
-采集器按 ASIN 和词去重。连续两页无新记录时停止该查询，可用同窗口 `--root` 继续补查。`collection-traffic.json` 列出分 ASIN 总数、实收、唯一数、缺口、停止原因及每页增量。接口总数漂移、未对齐或错误时退出 2 并保留已采数据，交付只可标为部分采集。把原始 `0A-竞品流量词.csv` 留作台账核对。相关性筛选放在独立文件，由品类配置选择合并输入。
+采集器按 ASIN 和词去重，使用 V2 返回的游标。超过 3,000 条分页窗口、未分析、总数漂移或采集错误时保留已收到的数据并退出 2。V2 词根筛选在采集以后做。`collection-traffic.json` 记录窗口、分 ASIN 总数、实收、去重后条数、缺口与停止原因。
 
 **四个方法的原始产出必须各出一份，不能只交合并表。** 这是用户明确提过的要求：
 
@@ -239,4 +243,3 @@ python skills/scripts/check.py <项目目录>
 - v3.5（2026-11-13）：R3 改为覆盖率归一化（cov/0.6 记满格）；新增 `00-五路合并追踪.csv` 与 `0A-竞品流量词.csv`；EST 词限 P2 且不混排；否定清单排除过泛词。
 - v3.6（2026-11-13）：脚本收敛为 `scripts/{config.yaml,merge.py,check.py}`，配置与代码分离；优先级改名额制（P0 默认 3 个，可配），搜索转化率退出排序只作展示；层级与 R 解耦，只按搜索量分位；BRAND 层落地；形态判定移出本技能。
 - v3.7（2026-11-13）：借鉴 `amazon-keyword-strategy` 四条——层级改头部比例锚（四档，可切绝对锚/分位）、新增竞争度维度与四象限、词根六分类、品牌双分类。R3 改读 `02b-竞品标题原文.csv` 做精确包含匹配，中性占位分从 210/235 清到 0；确立搜索量底表"只存一期"和"竞争数据分母只算 P0/P1/P2 实测词"两条数据规矩。
-

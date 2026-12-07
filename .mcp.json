@@ -24,7 +24,7 @@
       "description": "西柚洞察跨境电商数据服务，提供ASIN流量分析、关键词竞争、广告策略等功能。"
     },
     "sellersprite": {
-      "url": "https://mcp.sellersprite.com/mcp",
+      "url": "https://mcp.sellersprite.com/v2/mcp",
       "headers": {
         "secret-key": "${SELLERSPRITE_API_KEY}"
       },

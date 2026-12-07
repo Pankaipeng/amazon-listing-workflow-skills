@@ -30,7 +30,7 @@ flowchart LR
 | --- | --- |
 | [00 输入](SKILLS/modules/00-input/README.md) | 站点、分组 ASIN、本品事实卡和可选的后台及一审资料。每组数据保留样本、期次与来源 |
 | [10 关键词](SKILLS/modules/10-keyword/SKILL.md) | 合并竞品流量词、标题和五点词频、自动补全和后台数据，输出分层词库与交付自检 |
-| [20 竞品](SKILLS/modules/20-competitor/README.md) | 输出价格带、竞品五点和痛点。图片子流程使用 `keepa_info` 获取图集，经人工或视觉模型逐图判读 |
+| [20 竞品](SKILLS/modules/20-competitor/README.md) | 输出价格带、竞品五点和痛点。图片子流程使用卖家精灵 V2 `asin.content.list` 获取图片，经人工或视觉模型逐图判读 |
 | [30 洞察](SKILLS/modules/30-insight/README.md) | 评论合并、语义标注、词频、主题和 ASIN 痛点。Q&A 与退货需要对应数据，回放时记录覆盖范围 |
 | [40 卖点](SKILLS/modules/40-selling-point/SKILL.md) | 结合竞品五点、评论和关键词，输出事实核验、FAB 卡及证据链。已复核的图证据可另行合并 |
 | [50 文案](SKILLS/modules/50-copy/SKILL.md) | 选点、排序、生成、做语义和格式检查。交付可粘贴文本、Excel 和可选体检分 |
@@ -55,7 +55,7 @@ python SKILLS/scripts/score_copy.py --category <项目目录名>
 python SKILLS/scripts/build_copy.py --category <项目目录名> --sku <SKU>
 ```
 
-实时采集和正式图片交付用 [卖家精灵分页与台账](SKILLS/modules/10-keyword/SKILL.md#卖家精灵分页与采集台账)
+卖家精灵在线采集使用 [MCP V2](SKILLS/skills/sellersprite-amazon-research/skill.md)。实时采集和正式图片交付用 [卖家精灵分页与台账](SKILLS/modules/10-keyword/SKILL.md#卖家精灵分页与采集台账)
 与 [图片 Brief 构建与验收](SKILLS/modules/60-image-brief/README.md#构建与验收命令)。
 
 文案脚本按各模块配置从 `调研/<项目目录名>/` 读取输入。联网采集按所用 MCP 配置 `SORFTIME_API_KEY`、`SELLERSPRITE_API_KEY`、`SIF_API_KEY` 或 `XIYOU_API_KEY`。部分上游联网脚本需要 `requests`。图集采集需要安装 `Pillow`，并确保命令行可以调用 `curl`。Listing Doctor 本地运行，评分用于辅助审阅。

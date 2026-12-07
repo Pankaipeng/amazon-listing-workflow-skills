@@ -1,4 +1,6 @@
-# SellerSprite MCP 工具清单（43 个）
+# SellerSprite MCP V1 历史工具清单
+
+当前调用请查 [V2 官方工具清单](https://www.sellersprite.com/v3/knowledge/feature/mcp-interface-description) 与 [迁移对照](v1-to-v2-mapping.md)。下表用于查阅旧报告和回放。
 
 > 实际工具数 43，文档原标 38。2026-07-05 实测验证。
 

@@ -46,11 +46,11 @@ vendor 不改，另出一本 `<类目>-洞察补充-<日期>.xlsx`，9 个 sheet
 
 ### 数据来源：走 MCP，不走手工导出
 
-vendor skill 原始流程要求卖家精灵后台导出 xlsx。我们改用 `mcp__ss_mcp__review` 直采，
+vendor skill 原始流程要求卖家精灵后台导出 xlsx。我们改用 `mcp__ss_mcp__asin_review_list` 直采，
 中间用两个适配脚本落成它认的同构表：
 
 ```
-1. 抓取      mcp__ss_mcp__review（1–3 星 / 4–5 星分层，单页上限 20 条）
+1. 抓取      mcp__ss_mcp__asin_review_list（1–3 星 / 4–5 星分层，标准版单页最多 100 条）
              → 5 Work/*.jsonl（紧凑格式：asin,t,c,s,d,a,k,l,v,vi,img）
 2. 落表      scripts/jsonl_to_review_xlsx.py   → 2 Reviews/<ASIN>-US-<n>.xlsx
 3. 产品表    scripts/build_products_xlsx.py    → 1 Products/US.xlsx（可从竞品库 CSV + overrides 补字段）
@@ -69,14 +69,14 @@ export_pending → merge_columns → taxonomy_stats → build_delivery。
   `merge_columns`，把「同一语义的不同措辞」并到保留列。sponge-holder 从 128 收敛到 48，
   这才是可读的分类树。**这一步不能省。**
 - 每个 ASIN 首批取 20 负 + 20 正可开始编码。正式报告按任务补齐低星或明确抽样上限，登记各星级段接口总量、唯一实收、分页中断与变体范围。差评占比不可外推。
-- 用 `python SKILLS/scripts/collect_sellersprite.py --tool review --groups "<分组 JSON>" --out "<评论原始目录>" --stars 1 2 3` 翻页。高星用 `--stars 4 5` 单独采集。原始格式可接 `mcp_review_to_sellersprite.py`，两组台账分别落盘，返回 2 时明确报告缺口。
+- 用 `python SKILLS/scripts/collect_sellersprite.py --tool review --groups "<分组 JSON>" --out "<评论原始目录>" --stars 1 2 3` 翻页。高星用 `--stars 4 5` 单独采集。原始格式可接 `mcp_review_to_sellersprite.py`，两组台账分别落盘，记录父体 ASIN、采集状态和评论覆盖期。星级过滤后接口不给总数，走到空页且来源采集完成时确认该筛选已遍历，台账总数留空。返回 2 时明确报告缺口。
 - 分类树的 L1 建议控制在 20 个以内（sponge-holder 收在 19 个：差评 10 + 好评 9）。
 
 ## 两个明确缺口
 
 ### 1. QA 分析（购买顾虑）——完全没覆盖
 vendor skill 只处理评论。导图里的「QA分析 → 购买顾虑」要另做。可选来源：
-`mcp__ss_mcp__review` 里 1–2 星提到的「买之前担心什么」；ss_mcp 目前无 Q&A 接口，
+`mcp__ss_mcp__asin_review_list` 里 1–2 星提到的「买之前担心什么」；ss_mcp 目前无 Q&A 接口，
 站内 Q&A 需要用户上传。
 
 ### 2. 评论图片不参与分析
