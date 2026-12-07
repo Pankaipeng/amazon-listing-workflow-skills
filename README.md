@@ -1,12 +1,28 @@
 # Amazon 调研 Skills
 
-面向亚马逊运营的文件驱动调研流程。从竞品和本品事实输入出发，交付关键词库、竞品与用户洞察、可追溯卖点、Listing 文案和图片设计 brief。采集和语义判断由支持 MCP 的代理执行，Python 脚本负责转换、计算、校验和出表。
+面向亚马逊运营的文件驱动调研流程。从竞品和本品事实输入出发，交付关键词库、竞品与用户洞察、可追溯卖点、Listing 文案、图片设计 brief 和 SP 广告规划。采集和语义判断由支持 MCP 的代理执行，Python 脚本负责转换、计算、校验和出表。
 
-## 项目思维导图
+## 项目流程图
 
-[![亚马逊调研与 Listing 思维导图。左侧为输入契约，中间是关键词、竞品、洞察、卖点、文案与图片设计，右侧为对应交付物，底部为上线后可选回流。](docs/amazon-listing-workflow.png)](docs/amazon-listing-workflow.png)
+```mermaid
+flowchart LR
+    INPUT["00 输入与本品事实"] --> KEYWORDS["10 关键词"]
+    INPUT --> COMPETITORS["20 竞品"]
+    INPUT --> INSIGHTS["30 评论洞察"]
+    INSIGHTS -->|痛点| COMPETITORS
+    KEYWORDS --> SELLING["40 卖点与事实核验"]
+    COMPETITORS --> SELLING
+    INPUT --> SELLING
+    SELLING --> COPY["50 Listing 文案"]
+    COPY --> IMAGES["60 图片设计 Brief"]
+    COMPETITORS -->|图片证据| IMAGES
+    INPUT -->|本品事实| ADS["70 SP 广告规划"]
+    KEYWORDS -->|同站点词库| ADS
+    COMPETITORS -->|同站点竞品 ASIN| ADS
+    IMAGES -.->|上线后数据可选回流| INPUT
+```
 
-10 关键词与 30 评论可并行准备。20 读取 30 的痛点表后出完整竞品报告。40 将证据与本品事实核对，50 交付成稿后，60 结合已确认五点与图片证据制作设计 brief。上线数据可按版本回流到下一轮 00。
+10 关键词与 30 评论可并行准备。20 读取 30 的痛点表后出完整竞品报告。40 将证据与本品事实核对，50 交付成稿后，60 结合已确认五点与图片证据制作设计 brief。需要规划 SP 广告时，70 可在本品事实、同站点词库和竞品 ASIN 齐备后启动，交付定向方案、否词库和评审表。
 
 ## 模块与交付
 
@@ -56,6 +72,8 @@ python SKILLS/scripts/build_copy.py --category <项目目录名> --sku <SKU>
 以单 SKU、约 30 个竞品、300 条去重评论和 40–50 张重点竞品图片为例。脚本负责统计和出表，模型读取证据切片并处理语义判断、文案与设计 brief。累计预计 **输入 22.3–43.0 万、输出 4.6–9.2 万 token**。按 2026-11-20 的 `deepseek-flash` 价格，输入全部缓存未命中时约 **¥0.81–1.60（高峰）或 ¥0.41–0.80（空闲）**。预留 20%–35% 重跑后约 **¥0.98–2.15（高峰）或 ¥0.49–1.08（空闲）**。该预算来自工作量估算，实际用量按模型 API 的 `usage` 汇总。第三方采集订阅、独立 OCR 或图片制作另计。 [DeepSeek 人民币价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) · [Token 与图片计量](https://api-docs.deepseek.com/quick_start/token_usage/)
 
 ## 参考文献与源项目
+
+- 本仓库的直接上游。 [liangdabiao/amazon-sorftime-research-MCP-skill](https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill)
 
 - Amazon 官方数据口径和实验方法。 [Brand Analytics](https://sell.amazon.com/tools/amazon-brand-analytics) · [Product Opportunity Explorer](https://sell.amazon.com/tools/product-opportunity-explorer) · [Manage Your Experiments](https://sell.amazon.com/blog/manage-your-experiments)
 - Amazon 商品图片规格与站点规则。 [Product image requirements](https://sellercentral.amazon.com/help/hub/reference/external/G1881)
